@@ -1,0 +1,270 @@
+:root {
+    --g-fg: var(--vscode-editor-foreground);
+    --g-bg: var(--vscode-editor-background);
+    --g-edge: var(--vscode-editorLineNumber-foreground);
+    --g-highlight: var(--vscode-focusBorder);
+    --g-seed: var(--vscode-textLink-foreground);
+    --g-between: var(--vscode-charts-purple, #b180d7);
+    --g-type: var(--vscode-symbolIcon-classForeground, #4ec9b0);   /* Lean type symbols: VS Code's type color, apart from seeds */
+    --g-sorry: var(--vscode-editorError-foreground, #f14c4c);
+    --g-frame: var(--vscode-editorWidget-border);
+    --g-namespace: var(--vscode-descriptionForeground);
+    --g-external: var(--vscode-disabledForeground);
+    --g-selected: var(--vscode-editor-selectionBackground);
+    --g-selection: var(--vscode-textLink-activeForeground);
+    --g-twisty: var(--vscode-textLink-foreground);
+    --g-ew: 1;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background: var(--g-bg);
+    color: var(--g-fg);
+    font-family: var(--vscode-font-family);
+}
+
+body { display: flex; flex-direction: column; }
+
+#toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+    padding: 4px 8px;
+    border-bottom: 1px solid var(--vscode-panel-border);
+    font-size: 12px;
+}
+
+#toolbar button {
+    background: var(--vscode-button-secondaryBackground);
+    color: var(--vscode-button-secondaryForeground);
+    border: none;
+    border-radius: 2px;
+    padding: 2px 8px;
+    font: inherit;
+    cursor: pointer;
+}
+
+#toolbar button.on {
+    background: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+}
+
+#toolbar button:disabled { opacity: 0.45; cursor: default; }
+#toolbar .opts { position: relative; margin-left: auto; }
+#toolbar .panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 4px);
+    z-index: 5;
+    min-width: 260px;
+    max-height: 75vh;
+    overflow-y: auto;
+    padding: 4px 0;
+    background: var(--vscode-menu-background, var(--vscode-editorWidget-background));
+    color: var(--vscode-menu-foreground, var(--g-fg));
+    border: 1px solid var(--vscode-menu-border, var(--vscode-widget-border, var(--vscode-panel-border)));
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+#toolbar .panel .caption { padding: 6px 12px 2px; font-size: 11px; text-transform: uppercase; color: var(--vscode-descriptionForeground); }
+#toolbar .panel .item { display: flex; gap: 8px; padding: 3px 12px; cursor: pointer; white-space: nowrap; }
+#toolbar .panel .item:hover { background: var(--vscode-menu-selectionBackground, var(--vscode-list-hoverBackground)); color: var(--vscode-menu-selectionForeground, inherit); }
+#toolbar .panel .check { width: 1em; text-align: center; }
+#toolbar .panel .item.sub { padding-left: 1.6em; }
+
+#banner {
+    position: absolute;
+    right: 12px;
+    top: 44px;
+    z-index: 2;
+    display: none;
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-size: 12px;
+    background: var(--vscode-editorWidget-background);
+    color: var(--vscode-editorWidget-foreground, var(--g-fg));
+    border: 1px solid var(--vscode-focusBorder);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    animation: kolgraf-pulse 1.2s ease-in-out infinite;
+}
+#banner.on { display: block; }
+@keyframes kolgraf-pulse { 50% { opacity: 0.55; } }
+
+#graph { flex: 1; width: 100%; outline: none; cursor: grab; user-select: none; }
+#graph:active { cursor: grabbing; }
+
+#status {
+    padding: 2px 8px;
+    font-size: 11px;
+    color: var(--vscode-descriptionForeground);
+    border-top: 1px solid var(--vscode-panel-border);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+text { dominant-baseline: central; white-space: pre; }
+
+.edges text { fill: var(--g-edge); }
+.edges path.net { fill: none; stroke: var(--g-edge); stroke-width: var(--g-ew); }
+.edges path.arrow, .edges circle.joint { fill: var(--g-edge); }
+.overlay path { fill: none; stroke-width: 2; }
+.overlay path.hl { stroke: var(--g-highlight); }
+.overlay path.sel { stroke: var(--g-seed); stroke-opacity: 0.7; }
+.overlay path.call { stroke: var(--g-selection); stroke-width: 3; }
+.hits path { fill: none; stroke: transparent; stroke-width: 9; cursor: pointer; pointer-events: stroke; }
+
+.frames rect.frame { fill: none; stroke: var(--g-frame); }
+.mode-glyph .frames rect.frame { display: none; }
+.heads g { cursor: move; }
+.heads .hit { fill: var(--g-bg); }
+.heads text { fill: var(--g-namespace); font-style: italic; }
+.heads g.locked text { text-decoration: underline dotted; }
+.heads g:hover text { fill: var(--g-fg); }
+.drag rect { fill: none; stroke: var(--g-highlight); stroke-dasharray: 4 3; }
+
+.labels g { cursor: pointer; }
+.labels .hit { fill: transparent; }
+.labels g:hover .hit { fill: var(--vscode-list-hoverBackground); }
+.labels g.hl-in .hit, .labels g.hl-out .hit { fill: var(--vscode-editor-selectionHighlightBackground); }
+.labels g.focus .hit { fill: var(--vscode-list-activeSelectionBackground); stroke: var(--g-highlight); }
+.labels text { fill: var(--g-fg); }
+.labels g.focus text { fill: var(--vscode-list-activeSelectionForeground, var(--g-fg)); }
+.labels g.seed text { fill: var(--g-seed); font-weight: 600; }
+/* functions on call paths between seeds: color, regular weight */
+.labels g.between text { fill: var(--g-between); }
+/* Lean: sorry in the declaration or below it */
+.labels g.sorry text { fill: var(--g-sorry); }
+.labels g.sel .hit { fill: var(--g-selected); stroke: var(--g-selection); }
+.labels g.locked text { text-decoration: underline dotted; }
+.labels .twisty { fill: var(--g-twisty); cursor: pointer; font-weight: 600; }
+.markers text { fill: var(--g-twisty); cursor: pointer; font-weight: 600; }
+.markers text:hover { fill: var(--g-highlight); }
+/* full views: markers show what lies beyond the call depth, they do not open */
+.labels .twisty.off, .markers text.off { cursor: default; opacity: 0.6; }
+/* one layer at a time: arrowhead and the blank before the name close a level */
+.arrowhits rect { fill: transparent; cursor: pointer; }
+.drag rect.band { fill: var(--g-selection); fill-opacity: 0.08; stroke: var(--g-selection); stroke-dasharray: 4 3; }
+.arrowhits rect:hover { fill: var(--g-selection); fill-opacity: 0.25; }
+/* calls without a route */
+.edges path.net.fallback { stroke-dasharray: 3 3; }
+/* calls across languages (pybind11, nanobind, torch, slangpy, slangtorch) */
+.edges path.net.bridge { stroke-dasharray: 8 3 2 3; }
+.edges path.net.implicit { stroke-dasharray: 1.5 3; }
+.edges path.net.sorry { stroke: var(--g-sorry); }
+.edges text.sorry { fill: var(--g-sorry); }
+/* Lean part marks `:` `:=` over the line */
+.edges rect.partbg { fill: var(--g-bg); }
+.edges text.part { fill: var(--g-edge); }
+#toolbar .depth { padding: 0 6px; font-variant-numeric: tabular-nums; color: var(--vscode-descriptionForeground); }
+.labels g.collapsed text { font-weight: 600; }
+.labels g.external text { fill: var(--g-external); font-style: italic; }
+
+.empty { fill: var(--vscode-descriptionForeground); }
+
+/* hover card: VS Code hover widget colors; signature in the editor font, parameters one per line (main.ts cardRender) */
+#hovercard { position: fixed; z-index: 30; display: none; pointer-events: auto; max-width: 680px; padding: 4px 8px;
+  background: var(--vscode-editorHoverWidget-background, #252526); color: var(--vscode-editorHoverWidget-foreground, #cccccc);
+  border: 1px solid var(--vscode-editorHoverWidget-border, #454545); border-radius: 3px; box-shadow: 0 2px 8px var(--vscode-widget-shadow, rgba(0, 0, 0, 0.36)); }
+#hovercard .sig { font-family: var(--vscode-editor-font-family, monospace); font-size: var(--vscode-editor-font-size, 13px); white-space: pre;
+  padding: 2px 0 4px; margin-bottom: 4px; border-bottom: 1px solid var(--vscode-editorHoverWidget-border, #454545); }
+/* Lean statement typeset (KaTeX): one formula per row, rows wrap at relations and operators; card up to the window width */
+#hovercard.wide { max-width: calc(100vw - 16px); }
+#hovercard .leandoc { margin: 2px 0 6px; opacity: 0.9; max-width: 900px; }
+#hovercard .leandoc p { margin: 0 0 4px; }
+#hovercard .leandoc code { font-family: var(--vscode-editor-font-family, monospace); font-size: 0.95em; }
+#hovercard .sig.math { white-space: normal; font-family: inherit; }
+#hovercard .sig.math .formula { overflow: hidden; line-height: 1.6; }
+#hovercard .sig.math .formula.cont { padding-left: 1.5em; }
+#hovercard .sig.math .reading { margin-top: 6px; opacity: 0.85; white-space: normal; max-width: 1000px; }
+#hovercard .mathnote { font-size: 0.85em; opacity: 0.6; }
+#hovercard .mathnote.byname { opacity: 0.85; }
+#hovercard .mathnote .ref { color: var(--vscode-textLink-foreground, #3794ff); cursor: pointer; }
+#hovercard .mathnote .ref:hover { text-decoration: underline; }
+#hovercard .kw { color: var(--vscode-symbolIcon-keywordForeground, #569cd6); }
+#hovercard .fn { color: var(--vscode-symbolIcon-functionForeground, #dcdcaa); }
+#hovercard .param { color: var(--vscode-symbolIcon-variableForeground, #9cdcfe); }
+#hovercard .type { color: var(--vscode-symbolIcon-classForeground, #4ec9b0); }
+#hovercard .meta { white-space: pre-wrap; font-size: 12px; color: var(--vscode-descriptionForeground, #9d9d9d); }
+/* constants used: group names, then statement and proof lines with a hanging indent */
+#hovercard .meta.deps { margin-top: 6px; }
+#hovercard .meta.deps .head { font-weight: 600; }
+#hovercard .meta.deps .group { margin-top: 2px; color: var(--vscode-foreground, #cccccc); }
+#hovercard .meta.deps .part { padding-left: 2.2em; text-indent: -1.2em; }
+
+/* status line: language-server work (growing dots), refused action */
+#status.busy { color: var(--vscode-foreground); }
+/* Lean progress bar at the foot: files read for this view, then for the package */
+#leanbar { display: none; position: relative; height: 14px; border-top: 1px solid var(--vscode-panel-border); font-size: 10px; }
+#leanbar.on { display: block; }
+#leanbar .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--vscode-progressBar-background, #0e70c0); opacity: 0.35; transition: width 0.4s; }
+#leanbar.paused .fill { background: var(--vscode-editorWarning-foreground, #cca700); }
+#leanbar .text { position: relative; padding: 0 8px; line-height: 14px; color: var(--vscode-descriptionForeground); white-space: nowrap; }
+#status.flash { color: var(--vscode-editorWarning-foreground, #cca700); }
+
+/* layout debugging (kolgraf.debugLayout): flagged units, Heuristic Trace panel */
+.labels g.flagged text, .heads g.flagged text { text-decoration: underline wavy var(--vscode-editorWarning-foreground, #cca700); }
+#why { display: none; position: fixed; right: 8px; top: 34px; z-index: 25; max-width: min(900px, 70vw); max-height: 60vh; overflow: auto;
+    padding: 6px 8px; font-size: 12px; font-family: var(--vscode-editor-font-family, monospace);
+    background: var(--vscode-editorHoverWidget-background, var(--vscode-editorWidget-background));
+    color: var(--vscode-editorHoverWidget-foreground, var(--g-fg));
+    border: 1px solid var(--vscode-editorHoverWidget-border, var(--vscode-widget-border, #555)); }
+#why.on { display: block; }
+#why .whyhead { display: flex; gap: 8px; align-items: center; font-weight: 600; margin-bottom: 4px; }
+#why .whyhead span { flex: 1; }
+#why .whyhead button { font: inherit; font-weight: normal; cursor: pointer; color: inherit; background: none;
+    border: 1px solid var(--vscode-widget-border, #555); padding: 0 6px; }
+#why .whynote { color: var(--vscode-descriptionForeground); margin-bottom: 4px; white-space: normal; }
+#why .why { white-space: pre-wrap; padding: 1px 0; border-top: 1px solid var(--vscode-widget-border, transparent); }
+#why .why.flag { color: var(--vscode-editorWarning-foreground, #cca700); }
+
+/* layout debugging panel (src/webview/dbgpanel.ts): rules, actions, edges; docked under the graph; the Options
+   pulldown stays within the canvas above it and scrolls */
+body.dbg-open #toolbar .panel { max-height: calc(62vh - 22px - 48px); }
+#dbg { display: none; position: fixed; left: 0; right: 0; bottom: 22px; z-index: 24; height: 38vh; overflow: hidden;
+    background: var(--vscode-editorWidget-background); color: var(--vscode-editorWidget-foreground);
+    border-top: 1px solid var(--vscode-editorWidget-border, var(--vscode-widget-border, #555)); font: 12px var(--vscode-font-family); }
+#dbg.on { display: flex; flex-direction: column; }
+#dbg .dbghead { display: flex; gap: 6px; align-items: center; padding: 3px 8px; border-bottom: 1px solid var(--vscode-widget-border, transparent); }
+#dbg .dbghead .grow { flex: 1; }
+#dbg button { font: inherit; cursor: pointer; color: inherit; background: none; border: 1px solid transparent; border-radius: 3px; padding: 1px 8px; }
+#dbg button.on { border-color: var(--vscode-focusBorder); }
+#dbg .dbgbody { overflow: auto; padding: 4px 8px; flex: 1; font-family: var(--vscode-editor-font-family); }
+#dbg a, #dbg a.code { color: var(--vscode-textLink-foreground); cursor: pointer; text-decoration: none; margin-left: 6px; }
+#dbg a:hover { text-decoration: underline; }
+#dbg .dbgnote { color: var(--vscode-descriptionForeground); margin: 2px 0 4px; }
+#dbg .dbgstage { font-weight: 600; margin: 8px 0 2px; }
+#dbg .dbgrule { padding: 1px 0; white-space: nowrap; }
+#dbg .dbgrule .nobox { display: inline-block; width: 17px; }
+#dbg .dbgrule .title { color: var(--vscode-foreground); }
+#dbg .dbgrule select, #dbg .dbgrule input[type=number] { font: inherit; color: var(--vscode-input-foreground); background: var(--vscode-input-background);
+    border: 1px solid var(--vscode-input-border, transparent); margin-left: 4px; }
+#dbg .dbgrule input[type=number] { width: 6em; }
+#dbg .param.own input { border-color: var(--vscode-focusBorder); }
+#dbg .param.style input { border-style: dashed; }
+#dbg .dbgact { border-top: 1px solid var(--vscode-widget-border, transparent); padding: 3px 0; }
+#dbg .dbgcause { font-weight: 600; }
+#dbg .dbgmove { padding-left: 12px; }
+#dbg .dbgdec { padding-left: 16px; color: var(--vscode-descriptionForeground); }
+#dbg .dbgdec.flag, #dbg .flag { color: var(--vscode-editorWarning-foreground, #cca700); }
+#dbg .dbgedge { padding: 1px 0; cursor: pointer; }
+#dbg .dbgedge:hover { background: var(--vscode-list-hoverBackground); }
+/* marker of a side not fetched yet: dim until a click fetches it */
+.labels .twisty.unknown, .markers .marker.unknown { opacity: 0.45; }
+/* hover copy: two overlapping rectangles at the top right, while the pointer is on the card */
+#hovercard .copyicon { position: absolute; top: 4px; right: 6px; width: 18px; height: 18px; display: flex; align-items: center;
+  justify-content: center; border-radius: 3px; cursor: pointer; visibility: hidden; color: var(--vscode-icon-foreground, #c5c5c5); }
+#hovercard:hover .copyicon { visibility: visible; }
+#hovercard .copyicon:hover { background: var(--vscode-toolbar-hoverBackground, rgba(90, 93, 94, 0.31)); }
+#hovercard .copyicon rect { fill: none; stroke: currentColor; stroke-width: 1.1; }
+#hovercard .copyicon rect.front { fill: var(--vscode-editorHoverWidget-background, #252526); }
+#hovercard .copyicon.done { color: var(--vscode-testing-iconPassed, #73c991); }
+#hovercard { padding-right: 28px; }
+/* Lean type symbols after a name: links to the type's declaration */
+.labels .tysym { fill: var(--g-type); font-weight: normal; cursor: pointer; }
+.labels .tysym:hover { text-decoration: underline; }
+.labels .tysym.more { fill: var(--vscode-descriptionForeground, #9d9d9d); cursor: default; text-decoration: none; }

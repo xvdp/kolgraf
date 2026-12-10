@@ -1,0 +1,9 @@
+foo.wobble.jiggly_boogaloos() ────────────────────┐
+scripts/moo_trucks.moonwalk()                     │
+└─> moomoo.boogaloos.doodler_moonwalk()           │
+    └─> moomoo.boogaloos.flimflams()              │
+        └─> moomoo.boogaloos._jelly_doughnuts()   │
+            └─> moomoo.boogaloos.scoobie() <──────┘
+                └─> moomoo.boogaloos.scoobie_zoinks_jinkies()
+                    └─> moomoo.boogaloos._burritos()
+                        └─> goof.moomoo.Pogo.splotch()

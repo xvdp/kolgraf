@@ -1,0 +1,141 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "kolgraf style",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "view": {
+      "type": "object",
+      "description": "Choices a new view starts with; written into the view file at creation. Options in the view change them per view.",
+      "properties": {
+        "traverse": {
+          "enum": [
+            "command",
+            "both"
+          ],
+          "description": "command: Upstream callers starts with callers, Calls downstream with calls; both: every new view starts with callers and calls of its seed."
+        }
+      },
+      "additionalProperties": false
+    },
+    "font": {
+      "type": "object",
+      "properties": {
+        "family": {
+          "type": "string",
+          "description": "CSS font-family; a monospace font keeps glyphs on the grid."
+        },
+        "size": {
+          "type": "number",
+          "minimum": 6,
+          "maximum": 72
+        },
+        "lineHeight": {
+          "type": "number",
+          "minimum": 1,
+          "description": "Row height as a multiple of the font size.",
+          "maximum": 4
+        }
+      }
+    },
+    "edges": {
+      "type": "object",
+      "properties": {
+        "glyphs": {
+          "enum": [
+            "unicode",
+            "ascii"
+          ]
+        },
+        "arrow": {
+          "type": "boolean",
+          "description": "Order callers: `└─>` and `<─┘` when true, `└──` and `──┘` when false. Order  never draws arrowheads."
+        },
+        "cross": {
+          "type": "string",
+          "maxLength": 1,
+          "description": "Glyph where a lane crosses a horizontal of another net without joining."
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0.5,
+          "description": "Stroke width in vector mode.",
+          "maximum": 8
+        },
+        "lead": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20,
+          "default": 3,
+          "description": "Sigmoid curves: cells of straight line out of the caller and into the called."
+        },
+        "tension": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.5,
+          "description": "Sigmoid curves: reach of the control points, 0 sharp, 1 wide."
+        }
+      }
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "strip": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Module prefixes removed from labels, e.g. \"foo.\"."
+        },
+        "parens": {
+          "type": "boolean",
+          "description": "Append () to callables."
+        }
+      }
+    },
+    "colors": {
+      "type": "object",
+      "description": "CSS colors; keys fg, bg, edge, highlight, seed, between, frame, namespace, external, selected.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "boxes": {
+      "type": "object",
+      "properties": {
+        "modules": {
+          "type": "boolean",
+          "description": "Also box each module or file."
+        },
+        "root": {
+          "type": "boolean",
+          "description": "Draw the outermost box when every node lies in it."
+        },
+        "fill": {
+          "enum": [
+            "none",
+            "hue"
+          ],
+          "description": "Background color per box, hue from the box name."
+        },
+        "alpha": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Opacity of the box background."
+        },
+        "line": {
+          "enum": [
+            "solid",
+            "rounded",
+            "dashed",
+            "dotted",
+            "double"
+          ],
+          "description": "Frame line: dashed (default) and dotted frames read apart from solid call lines."
+        }
+      }
+    }
+  }
+}

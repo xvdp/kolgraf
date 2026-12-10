@@ -1,0 +1,994 @@
+{
+  "name": "kolgraf",
+  "icon": "media/gaficon.png",
+  "displayName": "kolgraf",
+  "description": "Call graphs. Interactive, persistent, cross-language on compact character grid.",
+  "version": "0.1.0",
+  "publisher": "xvdp",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xvdp/kolgraf"
+  },
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization",
+    "Programming Languages"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "workspaceContains:.kolgraf",
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "kolgraf.view",
+        "displayName": "kolgraf graph",
+        "selector": [
+          {
+            "filenamePattern": "*.kolgraf"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "jsonValidation": [
+      {
+        "fileMatch": "**/.kolgraf/style.json",
+        "url": "./schemas/style.schema.json"
+      }
+    ],
+    "configuration": {
+      "title": "kolgraf",
+      "properties": {
+        "kolgraf.depth": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 1,
+          "description": "Layers prefetched in background along traversal direction."
+        },
+        "kolgraf.maxNodes": {
+          "type": "integer",
+          "default": 400,
+          "minimum": 10,
+          "description": "Limit on background fetching per view, counted in drawn definitions. Opened sides fetch without limit."
+        },
+        "kolgraf.includeExternal": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show external code from installed packages, system headers and build output."
+        },
+        "kolgraf.includeStandardLibrary": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show language standard libraries and builtins. Requires kolgraf.includeExternal."
+        },
+        "kolgraf.autoSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Save views to .kolgraf/ after each change. Off: new views stay unsaved until Save."
+        },
+        "kolgraf.headlessServers": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "type": "string"
+          },
+          "scope": "machine",
+          "description": "Language servers for trees at a commit: command line per language (py, rs, go, c, ts). Default: found on PATH."
+        },
+        "kolgraf.leanKernel": {
+          "type": "boolean",
+          "default": true,
+          "description": "Read Lean kernel data in background in trusted workspaces: statements, proof status, checked uses. Off: written uses from .ilean files only."
+        },
+        "kolgraf.leanMemoryGB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 0,
+          "description": "Memory in GB kept available to other programs. Lean worker pauses below this amount."
+        },
+        "kolgraf.exportWebLinks": {
+          "type": "boolean",
+          "default": false,
+          "description": "Link Save as Text exports to git remote at current commit. Off: links relative to .kolgraf/."
+        },
+        "kolgraf.refreshOnSave": {
+          "type": "string",
+          "enum": [
+            "touched",
+            "all",
+            "off"
+          ],
+          "default": "touched",
+          "description": "Update views after a source file save.",
+          "enumDescriptions": [
+            "views containing saved file",
+            "all open views",
+            "no views"
+          ]
+        },
+        "kolgraf.openDefinitions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open views beside editor and clicked definitions next to graph. Off: views open in active column; a click selects."
+        },
+        "kolgraf.style": {
+          "type": "object",
+          "default": {},
+          "description": "Appearance: font, colors, labels, frames, edges. Overridden by .kolgraf/style.json."
+        },
+        "kolgraf.exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Workspace-relative globs of folders hidden in views, e.g. **/tests/**. Calls into excluded folders still fetched."
+        },
+        "kolgraf.openCallHierarchy": {
+          "type": "boolean",
+          "default": false,
+          "description": "Open VS Code Call Hierarchy with each view created from editor."
+        },
+        "kolgraf.bridges": {
+          "type": "boolean",
+          "default": true,
+          "description": "Trace calls across languages from binding declarations: pybind11, nanobind, torch, slangpy, slangtorch, wasm-bindgen."
+        },
+        "kolgraf.debugLayout": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable access to graph layout heuristics."
+        },
+        "kolgraf.trace": {
+          "type": "boolean",
+          "default": false,
+          "description": "Record changes to views to .kolgraf/trace/<view>.jsonl."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "kolgraf.showTree",
+        "title": "Show Kolgraf"
+      },
+      {
+        "command": "kolgraf.showTreeAtCommit",
+        "title": "Show Kolgraf at Commit..."
+      },
+      {
+        "command": "kolgraf.graphCallers",
+        "title": "Show Kolgraf: callers only"
+      },
+      {
+        "command": "kolgraf.graphCalled",
+        "title": "Show Kolgraf: called only"
+      },
+      {
+        "command": "kolgraf.addToView",
+        "title": "Add to Kolgraf"
+      },
+      {
+        "command": "kolgraf.graphFile",
+        "title": "Show Kolgraf"
+      },
+      {
+        "command": "kolgraf.addFile",
+        "title": "Add to Kolgraf"
+      },
+      {
+        "command": "kolgraf.refresh",
+        "title": "Refresh Language Server",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.export",
+        "title": "Save as Text (.txt, .md)",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.toggleExportWebLinks",
+        "title": "Export links: git web",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.toggleExportWebLinks.checked",
+        "title": "✓ Export links: git web",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.editStyle",
+        "title": "Edit Style",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.toggleBoxes",
+        "title": "Group namespaces",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.toggleBoxes.checked",
+        "title": "✓ Group namespaces",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.toggleEdges",
+        "title": "Toggle Glyph or Vector Edges",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.rearrange",
+        "title": "Re-arrange",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.unlockAll",
+        "title": "Unlock all",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.expandAll",
+        "title": "Expand collapsed",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.unhideAll",
+        "title": "Unhide All",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.node.open",
+        "title": "Go to Definition"
+      },
+      {
+        "command": "kolgraf.node.editorMenu",
+        "title": "Editor Context Menu"
+      },
+      {
+        "command": "kolgraf.node.references",
+        "title": "Peek References"
+      },
+      {
+        "command": "kolgraf.node.callHierarchy",
+        "title": "VS Code Call Hierarchy"
+      },
+      {
+        "command": "kolgraf.node.makeSeed",
+        "title": "Make Seed"
+      },
+      {
+        "command": "kolgraf.node.removeSeed",
+        "title": "Remove Seed"
+      },
+      {
+        "command": "kolgraf.sel.upstream",
+        "title": "Select Callers"
+      },
+      {
+        "command": "kolgraf.sel.downstream",
+        "title": "Select Called"
+      },
+      {
+        "command": "kolgraf.sel.through",
+        "title": "Select Entire Hierarchy"
+      },
+      {
+        "command": "kolgraf.sel.between",
+        "title": "Select All Between Nodes"
+      },
+      {
+        "command": "kolgraf.sel.hide",
+        "title": "Hide Selection"
+      },
+      {
+        "command": "kolgraf.sel.rearrange",
+        "title": "Re-arrange selected"
+      },
+      {
+        "command": "kolgraf.sel.clear",
+        "title": "Clear Selection"
+      },
+      {
+        "command": "kolgraf.node.collapseClass",
+        "title": "Collapse Class"
+      },
+      {
+        "command": "kolgraf.node.collapseFile",
+        "title": "Collapse Module / File"
+      },
+      {
+        "command": "kolgraf.node.collapsePackage",
+        "title": "Collapse Package / Folder"
+      },
+      {
+        "command": "kolgraf.node.expandContainer",
+        "title": "Expand Container"
+      },
+      {
+        "command": "kolgraf.node.lock",
+        "title": "Lock Position"
+      },
+      {
+        "command": "kolgraf.node.unlock",
+        "title": "Unlock Position"
+      },
+      {
+        "command": "kolgraf.node.why",
+        "title": "Layout: explain position"
+      },
+      {
+        "command": "kolgraf.leanKnown",
+        "title": "Lean: known-results report",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.node.moveUp",
+        "title": "Move Up One"
+      },
+      {
+        "command": "kolgraf.node.moveDown",
+        "title": "Move Down One"
+      },
+      {
+        "command": "kolgraf.node.tag",
+        "title": "Tag"
+      },
+      {
+        "command": "kolgraf.node.revealInExplorer",
+        "title": "Reveal in Explorer"
+      },
+      {
+        "command": "kolgraf.node.copyPath",
+        "title": "Copy path:line"
+      },
+      {
+        "command": "kolgraf.node.copyQualname",
+        "title": "Copy Qualified Name"
+      },
+      {
+        "command": "kolgraf.edge.subtree",
+        "title": "Isolate Call Subtree"
+      },
+      {
+        "command": "kolgraf.edge.path",
+        "title": "Isolate Path Through Call"
+      },
+      {
+        "command": "kolgraf.edge.callSite",
+        "title": "Go to Call Site"
+      },
+      {
+        "command": "kolgraf.edge.called",
+        "title": "Go to Called Symbol"
+      },
+      {
+        "command": "kolgraf.resetLayout",
+        "title": "Reset Layout",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.showAll",
+        "title": "Show All",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.clearCache",
+        "title": "Clear Call Cache",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.node.groupModule",
+        "title": "Group Module"
+      },
+      {
+        "command": "kolgraf.node.ungroup",
+        "title": "Ungroup Module"
+      },
+      {
+        "command": "kolgraf.node.groupInside",
+        "title": "Group Submodules"
+      },
+      {
+        "command": "kolgraf.resetView",
+        "title": "Reset graph: seeds, depth, direction",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.isolateSelection",
+        "title": "Isolate Selection",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.node.openCallers",
+        "title": "Open Callers"
+      },
+      {
+        "command": "kolgraf.node.openCalls",
+        "title": "Open Called"
+      },
+      {
+        "command": "kolgraf.node.closeCallers",
+        "title": "Close Callers"
+      },
+      {
+        "command": "kolgraf.node.closeCalls",
+        "title": "Close Called"
+      },
+      {
+        "command": "kolgraf.edge.straighten",
+        "title": "Straighten Call"
+      },
+      {
+        "command": "kolgraf.checkServers",
+        "title": "List Language Providers",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.view.save",
+        "title": "Save (.kolgraf)",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.view.freeze",
+        "title": "Freeze or Unfreeze View",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.tightBoxes",
+        "title": "Tight groups",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.tightBoxes.checked",
+        "title": "✓ Tight groups",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.toggleAutoSave",
+        "title": "Autosave Graphs",
+        "category": "kolgraf"
+      },
+      {
+        "command": "kolgraf.toggleAutoSave.checked",
+        "title": "✓ Autosave Graphs",
+        "category": "kolgraf"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "kolgraf.showTree",
+          "when": "editorHasCallHierarchyProvider || resourceExtname =~ /^\\.(glsl|vert|frag|geom|comp|tesc|tese|rgen|rint|rahit|rchit|rmiss|rcall|mesh|task|hlsl|hlsli|fx|fxh|slang|slangh|wgsl|metal|lean)$/",
+          "group": "0_navigation_kolgraf@1"
+        },
+        {
+          "command": "kolgraf.showTreeAtCommit",
+          "when": "isWorkspaceTrusted && resourceScheme == file && resourceExtname != .lean && editorHasCallHierarchyProvider",
+          "group": "0_navigation_kolgraf@2"
+        },
+        {
+          "command": "kolgraf.addToView",
+          "when": "editorHasCallHierarchyProvider || resourceExtname =~ /^\\.(glsl|vert|frag|geom|comp|tesc|tese|rgen|rint|rahit|rchit|rmiss|rcall|mesh|task|hlsl|hlsli|fx|fxh|slang|slangh|wgsl|metal|lean)$/",
+          "group": "0_navigation_kolgraf@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "kolgraf.graphFile",
+          "when": "!explorerResourceIsFolder",
+          "group": "z_kolgraf@1"
+        },
+        {
+          "command": "kolgraf.addFile",
+          "when": "!explorerResourceIsFolder",
+          "group": "z_kolgraf@2"
+        }
+      ],
+      "webview/context": [
+        {
+          "command": "kolgraf.view.save",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'canvas' && !config.kolgraf.autoSave",
+          "group": "1_file@1"
+        },
+        {
+          "command": "kolgraf.toggleAutoSave",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'canvas' && !config.kolgraf.autoSave",
+          "group": "1_file@2"
+        },
+        {
+          "command": "kolgraf.toggleAutoSave.checked",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'canvas' && config.kolgraf.autoSave",
+          "group": "1_file@2"
+        },
+        {
+          "command": "kolgraf.export",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'canvas'",
+          "group": "1_file@3"
+        },
+        {
+          "command": "kolgraf.toggleExportWebLinks",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'canvas' && !config.kolgraf.exportWebLinks",
+          "group": "1_file@4"
+        },
+        {
+          "command": "kolgraf.toggleExportWebLinks.checked",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'canvas' && config.kolgraf.exportWebLinks",
+          "group": "1_file@4"
+        },
+        {
+          "command": "kolgraf.refresh",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'canvas'",
+          "group": "1_file@5"
+        },
+        {
+          "command": "kolgraf.isolateSelection",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'canvas'",
+          "group": "2_selection@1"
+        },
+        {
+          "command": "kolgraf.sel.clear",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'canvas'",
+          "group": "2_selection@2"
+        },
+        {
+          "command": "kolgraf.toggleBoxes",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'canvas' && !boxes",
+          "group": "3_arrange@1"
+        },
+        {
+          "command": "kolgraf.toggleBoxes.checked",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'canvas' && boxes",
+          "group": "3_arrange@1"
+        },
+        {
+          "command": "kolgraf.tightBoxes",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'canvas' && !tight",
+          "group": "3_arrange@2"
+        },
+        {
+          "command": "kolgraf.tightBoxes.checked",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'canvas' && tight",
+          "group": "3_arrange@2"
+        },
+        {
+          "command": "kolgraf.resetLayout",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'canvas'",
+          "group": "3_arrange@4"
+        },
+        {
+          "command": "kolgraf.rearrange",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'canvas' && !selected",
+          "group": "3_arrange@5"
+        },
+        {
+          "command": "kolgraf.sel.rearrange",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'canvas' && selected",
+          "group": "3_arrange@5"
+        },
+        {
+          "command": "kolgraf.unlockAll",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'canvas'",
+          "group": "3_arrange@6"
+        },
+        {
+          "command": "kolgraf.expandAll",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'canvas'",
+          "group": "3_arrange@7"
+        },
+        {
+          "command": "kolgraf.node.open",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed)$/ && !config.kolgraf.openDefinitions",
+          "group": "1_nav@1"
+        },
+        {
+          "command": "kolgraf.node.editorMenu",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node)$/",
+          "group": "1_nav@2"
+        },
+        {
+          "command": "kolgraf.node.references",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node)$/",
+          "group": "1_nav@3"
+        },
+        {
+          "command": "kolgraf.node.callHierarchy",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node)$/",
+          "group": "1_nav@4"
+        },
+        {
+          "command": "kolgraf.node.revealInExplorer",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed|box)$/",
+          "group": "1_nav@5"
+        },
+        {
+          "command": "kolgraf.node.copyPath",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed|box)$/",
+          "group": "1_nav@6"
+        },
+        {
+          "command": "kolgraf.node.copyQualname",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed|box)$/",
+          "group": "1_nav@7"
+        },
+        {
+          "command": "kolgraf.node.makeSeed",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node)$/",
+          "group": "2_graph@5"
+        },
+        {
+          "command": "kolgraf.node.removeSeed",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node)$/",
+          "group": "2_graph@6"
+        },
+        {
+          "command": "kolgraf.sel.upstream",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed)$/",
+          "group": "3_select@1"
+        },
+        {
+          "command": "kolgraf.sel.downstream",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed)$/",
+          "group": "3_select@2"
+        },
+        {
+          "command": "kolgraf.sel.through",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed)$/",
+          "group": "3_select@3"
+        },
+        {
+          "command": "kolgraf.sel.between",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed)$/",
+          "group": "3_select@4"
+        },
+        {
+          "command": "kolgraf.sel.clear",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed)$/",
+          "group": "3_select@5"
+        },
+        {
+          "command": "kolgraf.isolateSelection",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed)$/",
+          "group": "4_show@1"
+        },
+        {
+          "command": "kolgraf.sel.hide",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed)$/",
+          "group": "4_show@2"
+        },
+        {
+          "command": "kolgraf.node.collapseClass",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed)$/",
+          "group": "5_collapse@1"
+        },
+        {
+          "command": "kolgraf.node.collapseFile",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed|box)$/",
+          "group": "5_collapse@2"
+        },
+        {
+          "command": "kolgraf.node.collapsePackage",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed|box)$/",
+          "group": "5_collapse@3"
+        },
+        {
+          "command": "kolgraf.node.expandContainer",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(collapsed)$/",
+          "group": "5_collapse@4"
+        },
+        {
+          "command": "kolgraf.node.groupModule",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed)$/",
+          "group": "5_collapse@5"
+        },
+        {
+          "command": "kolgraf.node.ungroup",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(box)$/",
+          "group": "5_collapse@6"
+        },
+        {
+          "command": "kolgraf.node.groupInside",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(box)$/",
+          "group": "5_collapse@7"
+        },
+        {
+          "command": "kolgraf.sel.rearrange",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed)$/",
+          "group": "6_place@0"
+        },
+        {
+          "command": "kolgraf.node.lock",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed|box)$/",
+          "group": "6_place@1"
+        },
+        {
+          "command": "kolgraf.node.unlock",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed|box)$/",
+          "group": "6_place@2"
+        },
+        {
+          "command": "kolgraf.node.why",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed|box)$/ && config.kolgraf.debugLayout",
+          "group": "6_place@9"
+        },
+        {
+          "command": "kolgraf.node.moveUp",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed)$/",
+          "group": "6_place@3"
+        },
+        {
+          "command": "kolgraf.node.moveDown",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed)$/",
+          "group": "6_place@4"
+        },
+        {
+          "command": "kolgraf.node.tag",
+          "when": "webviewId == 'kolgraf.view' && webviewSection =~ /^(node|collapsed)$/",
+          "group": "6_place@5"
+        },
+        {
+          "command": "kolgraf.edge.straighten",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'edge'",
+          "group": "1_call@0"
+        },
+        {
+          "command": "kolgraf.edge.subtree",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'edge'",
+          "group": "1_call@1"
+        },
+        {
+          "command": "kolgraf.edge.path",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'edge'",
+          "group": "1_call@2"
+        },
+        {
+          "command": "kolgraf.edge.callSite",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'edge'",
+          "group": "2_go@1"
+        },
+        {
+          "command": "kolgraf.edge.called",
+          "when": "webviewId == 'kolgraf.view' && webviewSection == 'edge'",
+          "group": "2_go@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "kolgraf.toggleAutoSave.checked",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.toggleExportWebLinks.checked",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.tightBoxes.checked",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.open",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.editorMenu",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.references",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.callHierarchy",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.makeSeed",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.removeSeed",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.sel.upstream",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.sel.downstream",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.sel.through",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.sel.between",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.sel.hide",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.sel.clear",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.collapseClass",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.collapseFile",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.collapsePackage",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.expandContainer",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.lock",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.unlock",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.why",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.moveUp",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.moveDown",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.tag",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.revealInExplorer",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.copyPath",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.copyQualname",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.graphFile",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.edge.subtree",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.edge.path",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.edge.callSite",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.edge.called",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.groupModule",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.ungroup",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.groupInside",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.openCallers",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.openCalls",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.closeCallers",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.node.closeCalls",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.edge.straighten",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.sel.rearrange",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.toggleBoxes.checked",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.addFile",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.resetView",
+          "when": "false"
+        },
+        {
+          "command": "kolgraf.leanKnown",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:matrix": "KOLGRAF_MATRIX=1 vitest run test/matrix.test.ts",
+    "package": "npm run typecheck && npm test && npm run build && vsce package --no-dependencies",
+    "release": "npm run typecheck && npm test && npm version patch --no-git-tag-version && npm run build && vsce package --no-dependencies",
+    "install:local": "code --install-extension kolgraf-$npm_package_version.vsix --force",
+    "docs:check": "npm run heuristics && git diff --exit-code -- docs src/core/rules.lines.ts schemas/style.schema.json",
+    "preview": "npm run build && node scripts/preview.mjs",
+    "heuristics": "node scripts/heuristics.mjs",
+    "explain": "node scripts/explain.mjs",
+    "providers": "node scripts/providers.mjs",
+    "metrics": "node scripts/metrics.mjs"
+  },
+  "dependencies": {
+    "d3-drag": "3.0.1",
+    "d3-selection": "3.0.1",
+    "d3-shape": "3.2.0",
+    "d3-zoom": "3.0.1",
+    "katex": "0.19.1"
+  },
+  "devDependencies": {
+    "@types/d3-drag": "3.0.7",
+    "@types/d3-selection": "3.0.12",
+    "@types/d3-shape": "3.1.8",
+    "@types/d3-zoom": "3.0.9",
+    "@types/node": "20.19.0",
+    "@types/vscode": "1.90.0",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In a workspace that is not trusted, kolgraf does not run git (view file names take the date instead of the commit), records no trace, and reads kolgraf.trace, kolgraf.exclude and kolgraf.style from user settings only. Language servers follow their own trust rules.",
+      "restrictedConfigurations": [
+        "kolgraf.trace",
+        "kolgraf.exclude",
+        "kolgraf.style"
+      ]
+    },
+    "virtualWorkspaces": false
+  }
+}
