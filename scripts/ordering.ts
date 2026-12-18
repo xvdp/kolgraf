@@ -58,7 +58,8 @@ const T_KEYS: Row[] = [
 const T_BAR: Row[] = [
     ['**Show all (n)**', at(MAIN, 'label: `Show all (${removed})`'), "`runCmd('showAll')`"],
     ['**Isolate**', at(MAIN, "{ label: 'Isolate', title:"), "`runCmd('isolateSelection')`"],
-    ['Options > Paths > Filter paths: between seeds', at(MAIN, "label: 'Filter paths: between seeds'"), '`between` (on in views from Show Kolgraf): the seed-to-seed paths drawn as pins, sides and call depths open as usual, added seeds bring their paths only (host `addSeed`); turned on: one pass, open sides closed or call depths 0, pins dropped (`filterPaths`); off: the paths become `pinned` (`unfilterPaths`) (`toggleBetween`)'],
+    ['**Show Mathlib and Core** (Lean views)', at(MAIN, "label: 'Show Mathlib and Core'"), '`external`, `stdlib` together (Options > Folders); host: external code on => answers asked again, adding calls only'],
+    ['Options > Paths > Filter to paths between seeds', at(MAIN, "label: 'Filter to paths between seeds'"), '`between` (on in views from Show Kolgraf): the seed-to-seed paths drawn as pins, sides and call depths open as usual, added seeds bring their paths only (host `addSeed`); turned on: one pass, open sides closed or call depths 0, pins dropped (`filterPaths`); off: the paths become `pinned` (`unfilterPaths`) (`toggleBetween`)'],
     ['Options > Arrange > Layout debug (kolgraf.debugLayout)', at(MAIN, "label: 'Layout debug'"), 'debugging panel (dbgpanel.ts): Rules (switches, alternatives, parameters written to `view.rules`, saved with the graph), Actions (running log of moves and the decisions behind them), Calls (how each call line is drawn); Layout: explain position reads `decisions` (explain.ts)'],
     ['Options > Grouping > by Namespace', at(MAIN, "label: 'by Namespace'"), '`boxes`'],
     ['Options > Grouping > Tight', at(MAIN, "{ label: 'Tight', title:"), '`tight`'],
@@ -129,6 +130,7 @@ const I: Row[] = [
     ['host `Session.update`, `write`', at(EDIT, 'async write(doc: ViewDoc)'), 'any', 'replaces the document text (host commands, language server data)'],
     ['host `collapse`, `expandContainer`, `move`, group commands', at(CMDS, 'const collapse = (kinds: string[]'), '`collapsed`, `sibling`, `group`, `ungroup`', 'context menu changes made on the host'],
     ['host `Session.revalidate`, `expand`, `ask`', at(EDIT, 'revalidate(force = false, widen = false)'), '`graph`, `explored`', 'new calls from the language server: new functions appear where their sides are open'],
+    ['`frontierOf`', at('src/core/scene.ts', 'export function frontierOf('), '`explored`', 'sides asked for the drawn functions (markers); Lean declarations of the package also their uses: type symbols, type nodes'],
 ];
 
 // ---- 3. layout ------------------------------------------------------------------------------------
@@ -136,6 +138,8 @@ const P: Row[] = [
     ['`buildScene`', at('src/core/scene.ts', 'export function buildScene('), 'the pipeline below, run on every redraw', ''],
     ['`excludedKeys`, `quotient`', at('src/core/scene.ts', 'function excludedKeys('), 'drops excluded and hidden functions; a collapsed container stands for its members', ''],
     ['`revealView` → `reveal` / `revealDepth`', at('src/core/scene.ts', 'function revealView('), 'what is on screen: open sides (one layer at a time) or call depths (full)', `${rule('h01_first_revealer')}, ${rule('h02_call_depth_by_path')}`],
+    ['`withTypes`', at('src/core/scene.ts', 'function withTypes('), 'Lean types as nodes (`leanTypes`): types and fields of each drawn declaration below it, no side to open', ''],
+    ['`typeSymbols`', at('src/core/scene.ts', 'function typeSymbols('), 'Lean types as symbols: label suffix per declaration, written uses first', ''],
     ['`seedsIn`', at('src/core/scene.ts', 'export function seedsIn('), 'the function standing for each seed (itself or its collapsed group)', ''],
     ['`boxTree`', at('src/core/boxes.ts', 'export function boxTree('), 'groups and their order', rule('h03_box_order')],
     ['`sortKeyOf`', at('src/core/scene.ts', 'export function sortKeyOf('), 'tie order: path, definition line, key', rule('h04_sort_key')],

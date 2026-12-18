@@ -165,7 +165,7 @@
     "module": "src/webview/main",
     "parent": "ts:src/webview/main.ts",
     "path": "src/webview/main.ts",
-    "line": 855,
+    "line": 857,
     "detail": "code"
    },
    "ts:src/webview/main.ts#anchorAt": {
@@ -176,7 +176,7 @@
     "module": "src/webview/main",
     "parent": "ts:src/webview/main.ts",
     "path": "src/webview/main.ts",
-    "line": 840,
+    "line": 842,
     "detail": "code"
    },
    "ts:src/webview/main.ts#dragUnit": {
@@ -187,7 +187,7 @@
     "module": "src/webview/main",
     "parent": "ts:src/webview/main.ts",
     "path": "src/webview/main.ts",
-    "line": 1367,
+    "line": 1369,
     "detail": "code"
    },
    "ts:src/webview/main.ts#topUnits": {
@@ -198,7 +198,7 @@
     "module": "src/webview/main",
     "parent": "ts:src/webview/main.ts",
     "path": "src/webview/main.ts",
-    "line": 1358,
+    "line": 1360,
     "detail": "code"
    },
    "ts:src/webview/main.ts#settleDrop": {
@@ -209,7 +209,7 @@
     "module": "src/webview/main",
     "parent": "ts:src/webview/main.ts",
     "path": "src/webview/main.ts",
-    "line": 1476,
+    "line": 1478,
     "detail": "code"
    },
    "ts:src/webview/main.ts#runCmd": {
@@ -220,7 +220,7 @@
     "module": "src/webview/main",
     "parent": "ts:src/webview/main.ts",
     "path": "src/webview/main.ts",
-    "line": 1545,
+    "line": 1547,
     "detail": "code"
    },
    "ts:src/core/scene.ts#buildScene": {
@@ -231,7 +231,7 @@
     "module": "src/core/scene",
     "parent": "ts:src/core/scene.ts",
     "path": "src/core/scene.ts",
-    "line": 158,
+    "line": 164,
     "detail": "code"
    },
    "ts:src/core/scene.ts#sortKeyOf": {
@@ -253,7 +253,18 @@
     "module": "src/core/scene",
     "parent": "ts:src/core/scene.ts",
     "path": "src/core/scene.ts",
-    "line": 433,
+    "line": 439,
+    "detail": "code"
+   },
+   "ts:src/core/scene.ts#revealCalls": {
+    "key": "ts:src/core/scene.ts#revealCalls",
+    "kind": "function",
+    "name": "revealCalls",
+    "qual": "revealCalls",
+    "module": "src/core/scene",
+    "parent": "ts:src/core/scene.ts",
+    "path": "src/core/scene.ts",
+    "line": 467,
     "detail": "code"
    },
    "ts:src/core/reveal.ts#reveal": {
@@ -286,7 +297,7 @@
     "module": "src/core/boxes",
     "parent": "ts:src/core/boxes.ts",
     "path": "src/core/boxes.ts",
-    "line": 44,
+    "line": 45,
     "detail": "code"
    },
    "ts:src/core/place.ts#place": {
@@ -363,7 +374,7 @@
     "module": "src/core/reveal",
     "parent": "ts:src/core/reveal.ts",
     "path": "docs/heuristics.md",
-    "line": 68,
+    "line": 69,
     "detail": "First opener: code src/core/reveal.ts:69"
    },
    "ts:src/core/reveal.ts#h02_call_depth_by_path": {
@@ -374,7 +385,7 @@
     "module": "src/core/reveal",
     "parent": "ts:src/core/reveal.ts",
     "path": "docs/heuristics.md",
-    "line": 74,
+    "line": 75,
     "detail": "Call depth by path: code src/core/reveal.ts:88"
    },
    "ts:src/core/boxes.ts#h03_box_order": {
@@ -385,8 +396,8 @@
     "module": "src/core/boxes",
     "parent": "ts:src/core/boxes.ts",
     "path": "docs/heuristics.md",
-    "line": 84,
-    "detail": "Group first-appearance order: code src/core/boxes.ts:53"
+    "line": 85,
+    "detail": "Group first-appearance order: code src/core/boxes.ts:57"
    },
    "ts:src/core/scene.ts#h04_sort_key": {
     "key": "ts:src/core/scene.ts#h04_sort_key",
@@ -396,7 +407,7 @@
     "module": "src/core/scene",
     "parent": "ts:src/core/scene.ts",
     "path": "docs/heuristics.md",
-    "line": 92,
+    "line": 93,
     "detail": "Sort key: code src/core/scene.ts:91"
    },
    "ts:src/core/scene.ts#h05_marker_row_first": {
@@ -407,8 +418,8 @@
     "module": "src/core/scene",
     "parent": "ts:src/core/scene.ts",
     "path": "docs/heuristics.md",
-    "line": 98,
-    "detail": "Marker row first: code src/core/scene.ts:255"
+    "line": 99,
+    "detail": "Marker row first: code src/core/scene.ts:261"
    },
    "ts:src/core/layout.ts#h06_root_order": {
     "key": "ts:src/core/layout.ts#h06_root_order",
@@ -418,7 +429,7 @@
     "module": "src/core/layout",
     "parent": "ts:src/core/layout.ts",
     "path": "docs/heuristics.md",
-    "line": 104,
+    "line": 105,
     "detail": "Root order: code src/core/layout.ts:93"
    },
    "ts:src/core/layout.ts#h07_child_order": {
@@ -429,7 +440,7 @@
     "module": "src/core/layout",
     "parent": "ts:src/core/layout.ts",
     "path": "docs/heuristics.md",
-    "line": 110,
+    "line": 111,
     "detail": "Child order: code src/core/layout.ts:102"
    },
    "ts:src/core/layout.ts#h08_row_order": {
@@ -440,7 +451,7 @@
     "module": "src/core/layout",
     "parent": "ts:src/core/layout.ts",
     "path": "docs/heuristics.md",
-    "line": 118,
+    "line": 119,
     "detail": "Row order: code src/core/layout.ts:152"
    },
    "ts:src/core/layout.ts#tree_parent_rule": {
@@ -451,7 +462,7 @@
     "module": "src/core/layout",
     "parent": "ts:src/core/layout.ts",
     "path": "docs/heuristics.md",
-    "line": 124,
+    "line": 125,
     "detail": "Decision: parent rule: code src/core/layout.ts:173"
    },
    "ts:src/core/layout.ts#h09_joint_parent": {
@@ -462,7 +473,7 @@
     "module": "src/core/layout",
     "parent": "ts:src/core/layout.ts",
     "path": "docs/heuristics.md",
-    "line": 132,
+    "line": 133,
     "detail": "Shared entry from the left: code src/core/layout.ts:173"
    },
    "ts:src/core/layout.ts#h10_dfs_nearest_parent": {
@@ -473,7 +484,7 @@
     "module": "src/core/layout",
     "parent": "ts:src/core/layout.ts",
     "path": "docs/heuristics.md",
-    "line": 140,
+    "line": 141,
     "detail": "Parent: first or nearest caller: code src/core/layout.ts:190"
    },
    "ts:src/core/layout.ts#h11_port_row": {
@@ -484,7 +495,7 @@
     "module": "src/core/layout",
     "parent": "ts:src/core/layout.ts",
     "path": "docs/heuristics.md",
-    "line": 149,
+    "line": 150,
     "detail": "Exit row: code src/core/layout.ts:234"
    },
    "ts:src/core/layout.ts#h12_lane_packing": {
@@ -495,7 +506,7 @@
     "module": "src/core/layout",
     "parent": "ts:src/core/layout.ts",
     "path": "docs/heuristics.md",
-    "line": 155,
+    "line": 156,
     "detail": "Trunk columns: code src/core/layout.ts:261"
    },
    "ts:src/core/place.ts#h13_caller_alignment": {
@@ -506,7 +517,7 @@
     "module": "src/core/place",
     "parent": "ts:src/core/place.ts",
     "path": "docs/heuristics.md",
-    "line": 166,
+    "line": 167,
     "detail": "Caller alignment: code src/core/place.ts:142"
    },
    "ts:src/core/place.ts#h14_monotone_rows": {
@@ -517,7 +528,7 @@
     "module": "src/core/place",
     "parent": "ts:src/core/place.ts",
     "path": "docs/heuristics.md",
-    "line": 174,
+    "line": 175,
     "detail": "Rows only go down: code src/core/place.ts:155"
    },
    "ts:src/core/place.ts#h15_block_descent": {
@@ -528,7 +539,7 @@
     "module": "src/core/place",
     "parent": "ts:src/core/place.ts",
     "path": "docs/heuristics.md",
-    "line": 180,
+    "line": 181,
     "detail": "Block slides down: code src/core/place.ts:179"
    },
    "ts:src/core/place.ts#h21_moved_function_descent": {
@@ -539,7 +550,7 @@
     "module": "src/core/place",
     "parent": "ts:src/core/place.ts",
     "path": "docs/heuristics.md",
-    "line": 189,
+    "line": 190,
     "detail": "Moved function slides down: code src/core/place.ts:230"
    },
    "ts:src/core/place.ts#h16_item_order": {
@@ -550,7 +561,7 @@
     "module": "src/core/place",
     "parent": "ts:src/core/place.ts",
     "path": "docs/heuristics.md",
-    "line": 199,
+    "line": 200,
     "detail": "Group order: code src/core/place.ts:307"
    },
    "ts:src/core/place.ts#h17_item_column": {
@@ -561,7 +572,7 @@
     "module": "src/core/place",
     "parent": "ts:src/core/place.ts",
     "path": "docs/heuristics.md",
-    "line": 205,
+    "line": 206,
     "detail": "Group column: code src/core/place.ts:356"
    },
    "ts:src/core/place.ts#h18_item_row": {
@@ -572,7 +583,7 @@
     "module": "src/core/place",
     "parent": "ts:src/core/place.ts",
     "path": "docs/heuristics.md",
-    "line": 214,
+    "line": 215,
     "detail": "Group row: code src/core/place.ts:362"
    },
    "ts:src/core/place.ts#h41_called_below": {
@@ -583,7 +594,7 @@
     "module": "src/core/place",
     "parent": "ts:src/core/place.ts",
     "path": "docs/heuristics.md",
-    "line": 222,
+    "line": 223,
     "detail": "Called group below its caller: code src/core/place.ts:333"
    },
    "ts:src/core/place.ts#item_state": {
@@ -594,7 +605,7 @@
     "module": "src/core/place",
     "parent": "ts:src/core/place.ts",
     "path": "docs/heuristics.md",
-    "line": 232,
+    "line": 233,
     "detail": "Decision: locked, moved or unmoved group: code src/core/place.ts:383"
    },
    "ts:src/core/place.ts#h19_lock_and_box_offset": {
@@ -605,7 +616,7 @@
     "module": "src/core/place",
     "parent": "ts:src/core/place.ts",
     "path": "docs/heuristics.md",
-    "line": 238,
+    "line": 239,
     "detail": "Moved or locked group: code src/core/place.ts:391"
    },
    "ts:src/core/place.ts#h20_unmoved_box_descent": {
@@ -616,7 +627,7 @@
     "module": "src/core/place",
     "parent": "ts:src/core/place.ts",
     "path": "docs/heuristics.md",
-    "line": 244,
+    "line": 245,
     "detail": "Group slides down or right: code src/core/place.ts:403"
    },
    "ts:src/core/place.ts#h22_frame_extent": {
@@ -627,7 +638,7 @@
     "module": "src/core/place",
     "parent": "ts:src/core/place.ts",
     "path": "docs/heuristics.md",
-    "line": 256,
+    "line": 257,
     "detail": "Frame size: code src/core/place.ts:452"
    },
    "ts:src/core/settle.ts#h23_settle": {
@@ -638,7 +649,7 @@
     "module": "src/core/settle",
     "parent": "ts:src/core/settle.ts",
     "path": "docs/heuristics.md",
-    "line": 275,
+    "line": 276,
     "detail": "Settle moved units: code src/core/settle.ts:104"
    },
    "ts:src/core/place.ts#h38_frame_overlap": {
@@ -649,7 +660,7 @@
     "module": "src/core/place",
     "parent": "ts:src/core/place.ts",
     "path": "docs/heuristics.md",
-    "line": 264,
+    "line": 265,
     "detail": "Frame overlap: code src/core/place.ts:408"
    },
    "ts:src/core/grid.ts#h24_tree_lines_first": {
@@ -660,7 +671,7 @@
     "module": "src/core/grid",
     "parent": "ts:src/core/grid.ts",
     "path": "docs/heuristics.md",
-    "line": 290,
+    "line": 291,
     "detail": "Branches and trunks first: code src/core/grid.ts:368"
    },
    "ts:src/core/grid.ts#h25_routing_order": {
@@ -671,7 +682,7 @@
     "module": "src/core/grid",
     "parent": "ts:src/core/grid.ts",
     "path": "docs/heuristics.md",
-    "line": 298,
+    "line": 299,
     "detail": "Search order: code src/core/grid.ts:440"
    },
    "ts:src/core/grid.ts#h26_arrival_side": {
@@ -682,7 +693,7 @@
     "module": "src/core/grid",
     "parent": "ts:src/core/grid.ts",
     "path": "docs/heuristics.md",
-    "line": 306,
+    "line": 307,
     "detail": "Arrival side: code src/core/grid.ts:464"
    },
    "ts:src/core/grid.ts#h27_departure_reservation": {
@@ -693,7 +704,7 @@
     "module": "src/core/grid",
     "parent": "ts:src/core/grid.ts",
     "path": "docs/heuristics.md",
-    "line": 312,
+    "line": 313,
     "detail": "Departure cells kept: code src/core/grid.ts:481"
    },
    "ts:src/core/grid.ts#h28_departure_point": {
@@ -704,7 +715,7 @@
     "module": "src/core/grid",
     "parent": "ts:src/core/grid.ts",
     "path": "docs/heuristics.md",
-    "line": 320,
+    "line": 321,
     "detail": "Departure point: code src/core/grid.ts:596"
    },
    "ts:src/core/grid.ts#h29_route_cost": {
@@ -715,7 +726,7 @@
     "module": "src/core/grid",
     "parent": "ts:src/core/grid.ts",
     "path": "docs/heuristics.md",
-    "line": 328,
+    "line": 329,
     "detail": "Path cost: code src/core/grid.ts:671"
    },
    "ts:src/core/grid.ts#h39_reroute": {
@@ -726,7 +737,7 @@
     "module": "src/core/grid",
     "parent": "ts:src/core/grid.ts",
     "path": "docs/heuristics.md",
-    "line": 344,
+    "line": 345,
     "detail": "Search again: code src/core/grid.ts:143"
    },
    "ts:src/core/grid.ts#h40_lookahead": {
@@ -737,7 +748,7 @@
     "module": "src/core/grid",
     "parent": "ts:src/core/grid.ts",
     "path": "docs/heuristics.md",
-    "line": 354,
+    "line": 355,
     "detail": "Room for later calls: code src/core/grid.ts:503"
    },
    "ts:src/core/grid.ts#h36_call_kind_style": {
@@ -748,7 +759,7 @@
     "module": "src/core/grid",
     "parent": "ts:src/core/grid.ts",
     "path": "docs/heuristics.md",
-    "line": 362,
+    "line": 363,
     "detail": "Call kind style: code src/core/grid.ts:824"
    },
    "ts:src/webview/main.ts#h37_hops": {
@@ -759,7 +770,7 @@
     "module": "src/webview/main",
     "parent": "ts:src/webview/main.ts",
     "path": "docs/heuristics.md",
-    "line": 372,
+    "line": 373,
     "detail": "Hops: code src/webview/main.ts:531"
    },
    "ts:src/webview/main.ts#h30_action_anchor": {
@@ -770,7 +781,7 @@
     "module": "src/webview/main",
     "parent": "ts:src/webview/main.ts",
     "path": "docs/heuristics.md",
-    "line": 381,
+    "line": 382,
     "detail": "Keep the acted-on function still: code src/webview/main.ts:481"
    },
    "ts:src/webview/main.ts#h31_still_anchor": {
@@ -781,8 +792,8 @@
     "module": "src/webview/main",
     "parent": "ts:src/webview/main.ts",
     "path": "docs/heuristics.md",
-    "line": 389,
-    "detail": "Keep an unmoved function still: code src/webview/main.ts:1417"
+    "line": 390,
+    "detail": "Keep an unmoved function still: code src/webview/main.ts:1419"
    },
    "ts:src/webview/main.ts#h32_multi_unit_drag": {
     "key": "ts:src/webview/main.ts#h32_multi_unit_drag",
@@ -792,8 +803,8 @@
     "module": "src/webview/main",
     "parent": "ts:src/webview/main.ts",
     "path": "docs/heuristics.md",
-    "line": 397,
-    "detail": "Multi-unit drag: code src/webview/main.ts:1361"
+    "line": 398,
+    "detail": "Multi-unit drag: code src/webview/main.ts:1363"
    },
    "ts:src/webview/main.ts#h33_drop_repulsion": {
     "key": "ts:src/webview/main.ts#h33_drop_repulsion",
@@ -803,8 +814,8 @@
     "module": "src/webview/main",
     "parent": "ts:src/webview/main.ts",
     "path": "docs/heuristics.md",
-    "line": 403,
-    "detail": "Drop search: code src/webview/main.ts:1491"
+    "line": 404,
+    "detail": "Drop search: code src/webview/main.ts:1493"
    },
    "ts:src/webview/main.ts#h34_offset_handover": {
     "key": "ts:src/webview/main.ts#h34_offset_handover",
@@ -814,7 +825,7 @@
     "module": "src/webview/main",
     "parent": "ts:src/webview/main.ts",
     "path": "docs/heuristics.md",
-    "line": 413,
+    "line": 414,
     "detail": "Move passes to the new parent: code src/webview/main.ts:735"
    },
    "ts:src/webview/main.ts#h35_save_what_is_drawn": {
@@ -825,7 +836,7 @@
     "module": "src/webview/main",
     "parent": "ts:src/webview/main.ts",
     "path": "docs/heuristics.md",
-    "line": 421,
+    "line": 422,
     "detail": "Save settled moves: code src/webview/main.ts:742"
    }
   },
@@ -843,42 +854,47 @@
    {
     "from": "ts:src/core/scene.ts#buildScene",
     "to": "ts:src/core/scene.ts#sortKeyOf",
-    "line": 254
+    "line": 260
    },
    {
     "from": "ts:src/core/scene.ts#buildScene",
     "to": "ts:src/core/scene.ts#revealView",
-    "line": 169
+    "line": 175
    },
    {
     "from": "ts:src/core/scene.ts#revealView",
+    "to": "ts:src/core/scene.ts#revealCalls",
+    "line": 440
+   },
+   {
+    "from": "ts:src/core/scene.ts#revealCalls",
     "to": "ts:src/core/reveal.ts#reveal",
-    "line": 451
+    "line": 485
    },
    {
-    "from": "ts:src/core/scene.ts#revealView",
+    "from": "ts:src/core/scene.ts#revealCalls",
     "to": "ts:src/core/reveal.ts#revealDepth",
-    "line": 441
+    "line": 475
    },
    {
     "from": "ts:src/core/scene.ts#buildScene",
     "to": "ts:src/core/boxes.ts#boxTree",
-    "line": 212
+    "line": 218
    },
    {
     "from": "ts:src/core/scene.ts#buildScene",
     "to": "ts:src/core/place.ts#place",
-    "line": 244
+    "line": 250
    },
    {
     "from": "ts:src/core/scene.ts#buildScene",
     "to": "ts:src/core/settle.ts#settleMoved",
-    "line": 317
+    "line": 323
    },
    {
     "from": "ts:src/core/scene.ts#buildScene",
     "to": "ts:src/core/grid.ts#buildGrid",
-    "line": 331
+    "line": 337
    },
    {
     "from": "ts:src/core/place.ts#place",
@@ -903,27 +919,27 @@
    {
     "from": "ts:src/webview/main.ts#setSide",
     "to": "ts:src/webview/main.ts#anchorAt",
-    "line": 858
+    "line": 860
    },
    {
     "from": "ts:src/webview/main.ts#dragUnit",
     "to": "ts:src/webview/main.ts#topUnits",
-    "line": 1382
+    "line": 1384
    },
    {
     "from": "ts:src/webview/main.ts#dragUnit",
     "to": "ts:src/webview/main.ts#settleDrop",
-    "line": 1418
+    "line": 1420
    },
    {
     "from": "ts:src/webview/main.ts#dragUnit",
     "to": "ts:src/webview/main.ts#anchorAt",
-    "line": 1417
+    "line": 1419
    },
    {
     "from": "ts:src/webview/main.ts#runCmd",
     "to": "ts:src/webview/main.ts#anchorAt",
-    "line": 1686
+    "line": 1683
    },
    {
     "from": "ts:src/core/reveal.ts#reveal",
@@ -938,7 +954,7 @@
    {
     "from": "ts:src/core/boxes.ts#boxTree",
     "to": "ts:src/core/boxes.ts#h03_box_order",
-    "line": 52
+    "line": 56
    },
    {
     "from": "ts:src/core/scene.ts#sortKeyOf",
@@ -948,7 +964,7 @@
    {
     "from": "ts:src/core/scene.ts#buildScene",
     "to": "ts:src/core/scene.ts#h05_marker_row_first",
-    "line": 254
+    "line": 260
    },
    {
     "from": "ts:src/core/layout.ts#layout",
@@ -1123,27 +1139,27 @@
    {
     "from": "ts:src/webview/main.ts#anchorAt",
     "to": "ts:src/webview/main.ts#h30_action_anchor",
-    "line": 841
+    "line": 843
    },
    {
     "from": "ts:src/webview/main.ts#dragUnit",
     "to": "ts:src/webview/main.ts#h31_still_anchor",
-    "line": 1416
+    "line": 1418
    },
    {
     "from": "ts:src/webview/main.ts#runCmd",
     "to": "ts:src/webview/main.ts#h31_still_anchor",
-    "line": 1685
+    "line": 1682
    },
    {
     "from": "ts:src/webview/main.ts#topUnits",
     "to": "ts:src/webview/main.ts#h32_multi_unit_drag",
-    "line": 1360
+    "line": 1362
    },
    {
     "from": "ts:src/webview/main.ts#settleDrop",
     "to": "ts:src/webview/main.ts#h33_drop_repulsion",
-    "line": 1490
+    "line": 1492
    },
    {
     "from": "ts:src/webview/main.ts#afterRender",
@@ -1153,7 +1169,7 @@
    {
     "from": "ts:src/webview/main.ts#setSide",
     "to": "ts:src/webview/main.ts#h34_offset_handover",
-    "line": 860
+    "line": 862
    },
    {
     "from": "ts:src/webview/main.ts#afterRender",
@@ -1185,6 +1201,7 @@
   "ts:src/core/scene.ts#buildScene": "both",
   "ts:src/core/scene.ts#sortKeyOf": "both",
   "ts:src/core/scene.ts#revealView": "both",
+  "ts:src/core/scene.ts#revealCalls": "both",
   "ts:src/core/reveal.ts#reveal": "both",
   "ts:src/core/reveal.ts#revealDepth": "both",
   "ts:src/core/boxes.ts#boxTree": "both",

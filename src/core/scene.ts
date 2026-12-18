@@ -12,7 +12,7 @@ import { BoxNode, boxOf, boxTree, boxVertices } from './boxes';
 import { buildGrid, Grid, gridCost } from './grid';
 import { nodeLabel } from './labels';
 import { Layout } from './layout';
-import { ancestors, GNode, isContainer, NodeKey, Subgraph, visible } from './model';
+import { ancestors, GEdge, GNode, isContainer, NodeKey, Subgraph, visible } from './model';
 import { Debug, Decision } from './explain';
 import { Rules } from './rules';
 import { Marker, place, Placement } from './place';
@@ -132,13 +132,19 @@ const TYPE_SYMBOL: Record<string, string> = {
 const TYPES_SHOWN = 6;
 
 /**
- * Type symbols per declaration: the types its uses reach (graph edges to `types`), in order of first use, one per
- * symbol text.
+ * Order of a use among the type symbols: source line; uses without one (kernel terms: instance arguments, elaborated
+ * terms) after every written use, statement before proof.
+ */
+const symbolOrder = (e: GEdge) => e.line ?? (e.part === 'type' ? 1e9 : 2e9);
+
+/**
+ * Type symbols per declaration: the types its uses reach (graph edges to `types`), in order of first use
+ * (`symbolOrder`), one per symbol text.
  */
 function typeSymbols(graph: Subgraph, types: ReadonlySet<NodeKey>): Map<NodeKey, { key: NodeKey; text: string }[]> {
     const out = new Map<NodeKey, { key: NodeKey; text: string }[]>();
     if (!types.size) return out;
-    for (const e of [...graph.edges].sort((a, b) => (a.line ?? 0) - (b.line ?? 0))) {
+    for (const e of [...graph.edges].sort((a, b) => symbolOrder(a) - symbolOrder(b))) {
         const t = graph.nodes[e.to];
         if (!t || !types.has(e.to) || e.from === e.to) continue;
         const text = TYPE_SYMBOL[t.qual] ?? (t.leanField ? `.${t.name}` : t.name);
@@ -432,6 +438,34 @@ export function onPaths(vg: VGraph, shown: ReadonlySet<NodeKey>, seeds: readonly
  * (`pathsThrough`), pinned.
  */
 function revealView(vq: VGraph, doc: ViewDoc): Reveal {
+    const rev = revealCalls(vq, doc);
+    return doc.view.leanTypes === 'nodes' ? withTypes(vq, doc.graph.nodes, rev) : rev;
+}
+
+/** Lean types and data fields of structures (`leanType`, `leanField`). */
+const isLeanType = (n: GNode | undefined) => !!(n?.leanType || n?.leanField);
+
+/**
+ * Lean types drawn as nodes (`view.leanTypes`): the types and fields each drawn declaration uses, revealed below it
+ * with no side to open; no request for the users of a type (`frontierOf`), no marker.
+ */
+function withTypes(vq: VGraph, nodes: Record<NodeKey, GNode>, rev: Reveal): Reveal {
+    for (const k of [...rev.order]) {
+        if (isLeanType(nodes[k])) continue;
+        for (const e of vq.out.get(k) ?? []) {
+            if (rev.visible.has(e.to) || !isLeanType(nodes[e.to])) continue;
+            rev.visible.add(e.to);
+            rev.order.push(e.to);
+            rev.opener.set(e.to, { by: k, side: 'down' });
+            rev.allowed.set(e.to, 'none');
+            rev.level.set(e.to, (rev.level.get(k) ?? 0) + 1);
+        }
+    }
+    return rev;
+}
+
+/** Visible vertices by calls: seeds, open sides or depths, joined seeds, paths between seeds, pins. */
+function revealCalls(vq: VGraph, doc: ViewDoc): Reveal {
     const v = doc.view;
     const seeds = seedsIn(vq, doc);
     const joined = v.joins?.length ? seedsIn(vq, { ...doc, view: { ...v, seeds: v.joins } }) : [];
@@ -512,11 +546,22 @@ export function visibleOf(doc: ViewDoc, exclude: readonly PathTest[] = [], exter
     return [...revealOf(doc, exclude, external).visible].filter((k) => asked(doc.graph.nodes[k]));
 }
 
-/** Openable directions per on-screen definition: seeds both, others their revealing side. */
+/**
+ * Lean declaration of the package, not a type: its uses (`out`) hold the types after its name (`typeSymbols`) and the
+ * type nodes (`withTypes`), whatever side revealed it.
+ */
+const leanUses = (n: GNode | undefined) => !!n && n.key.startsWith('lean:') && !n.external && !isLeanType(n)
+    && (!isContainer(n) || (n.kind === 'class' && !!n.decl));
+
+/**
+ * Directions to ask per on-screen definition: openable sides (seeds both, others their revealing side); Lean
+ * declarations of the package also their uses (`leanUses`).
+ */
 export function frontierOf(doc: ViewDoc, exclude: readonly PathTest[] = [], external: boolean | Outside = true): { key: NodeKey; dir: 'in' | 'out' }[] {
     const rev = revealOf(doc, exclude, external);
     return [...rev.visible].filter((k) => asked(doc.graph.nodes[k])).flatMap((key) => {
         const a = rev.allowed.get(key);
-        return [...(opens(a, 'up') ? ['in' as const] : []), ...(opens(a, 'down') ? ['out' as const] : [])].map((dir) => ({ key, dir }));
+        const down = opens(a, 'down') || leanUses(doc.graph.nodes[key]);
+        return [...(opens(a, 'up') ? ['in' as const] : []), ...(down ? ['out' as const] : [])].map((dir) => ({ key, dir }));
     });
 }

@@ -775,6 +775,8 @@ const LEAN_USES = {
     source: 'Source references: constants named in each declaration\'s source text, from the .ilean files of lake build. A reference before the declaration\'s := counts as statement, after it as proof.',
     kernel: 'Kernel terms: constants in each declaration\'s checked statement and proof term, from the .olean files of lake build (Lean worker, setting kolgraf.leanKernel), including lemmas chosen by tactics. Excludes instances, class projections, generated constants and Lean core.',
 };
+/** Libraries of a Lean view under one switch: external code and standard library (Options > Folders). */
+const LEAN_LIBS = 'Lake dependencies (Mathlib, Batteries, Aesop, ... in .lake/packages) and Lean core (Init, Std, Lean, Lake)';
 
 const isLeanView = () => !!doc && Object.keys(doc.graph.nodes).some((k) => k.startsWith('lean:'));
 
@@ -1938,14 +1940,15 @@ function toolbar() {
         isolated
             ? { label: `Show all (${removed})`, title: 'show every hidden function, removed call and collapsed container (Esc)', on: true, act: () => runCmd('showAll') }
             : { label: 'Isolate', title: 'show only the selected calls or functions (Enter)', disabled: !canIsolate, act: () => runCmd('isolateSelection') },
-        // Lean views: uses drawn (Options > Lean uses), Lake dependencies (Options > Folders > external code)
+        // Lean views: uses drawn (Options > Lean uses); Lake dependencies and Lean core together (Options > Folders:
+        // external code, standard library)
         ...(isLeanView() ? [
             v.lean === 'checked'
                 ? { label: 'Using kernel terms', title: `${LEAN_USES.kernel}\nClick: source references`, act: () => commit((x) => { delete x.view.lean; }) }
                 : { label: 'Using source references', title: `${LEAN_USES.source}\nClick: kernel terms`, act: () => commit((x) => { x.view.lean = 'checked'; }) },
-            outside().external
-                ? { label: 'Hide Mathlib', title: 'hide Lake dependencies: Mathlib, Batteries, Aesop, ... (.lake/packages)', act: () => commit((x) => { x.view.external = false; }) }
-                : { label: 'Show Mathlib', title: 'show Lake dependencies: Mathlib, Batteries, Aesop, ... (.lake/packages)', act: () => commit((x) => { x.view.external = true; }) },
+            outside().external && outside().standard
+                ? { label: 'Hide Mathlib and Core', title: `hide ${LEAN_LIBS}`, act: () => commit((x) => { x.view.external = false; x.view.stdlib = false; }) }
+                : { label: 'Show Mathlib and Core', title: `show ${LEAN_LIBS}`, act: () => commit((x) => { x.view.external = true; x.view.stdlib = true; }) },
         ] : []),
         { label: 'zoom fit', title: 'fit to window (0)', act: fit },
     ];

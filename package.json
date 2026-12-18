@@ -3,7 +3,7 @@
   "icon": "media/gaficon.png",
   "displayName": "kolgraf",
   "description": "Call graphs. Interactive, persistent, cross-language on compact character grid.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "xvdp",
   "license": "Apache-2.0",
   "repository": {
@@ -467,14 +467,14 @@
           "group": "0_navigation_kolgraf@1"
         },
         {
-          "command": "kolgraf.showTreeAtCommit",
-          "when": "isWorkspaceTrusted && resourceScheme == file && resourceExtname != .lean && editorHasCallHierarchyProvider",
-          "group": "0_navigation_kolgraf@2"
-        },
-        {
           "command": "kolgraf.addToView",
           "when": "editorHasCallHierarchyProvider || resourceExtname =~ /^\\.(glsl|vert|frag|geom|comp|tesc|tese|rgen|rint|rahit|rchit|rmiss|rcall|mesh|task|hlsl|hlsli|fx|fxh|slang|slangh|wgsl|metal|lean)$/",
           "group": "0_navigation_kolgraf@3"
+        },
+        {
+          "command": "kolgraf.showTreeAtCommit",
+          "when": "isWorkspaceTrusted && resourceScheme == file && resourceExtname != .lean && editorHasCallHierarchyProvider",
+          "group": "0_navigation_kolgraf@2"
         }
       ],
       "explorer/context": [

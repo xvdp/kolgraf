@@ -192,7 +192,6 @@ subprocess.run(["code", str(p)])
 * fix grouping of submodules when expanding trees. atm require Group Module called ad hoc (kolgraf.toggleBoxes + "kolgraf.node.groupModule)
 * fix, layout tangling. New idea: add mini ollama model or something on nmp and to decide ordering. Heuristics can suck.
 * test - added Kolgraf on commit,  added Kolgraf per graph clique for giddy. Do they work
-* change the stupid name to `kolgraf`
 * fix caching, do we need to always cache? 
 
 ## Docs
